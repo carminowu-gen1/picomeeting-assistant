@@ -10,7 +10,7 @@ import { buildDocx } from "./lib/docx.js";
 import { t, detectLang, setLang, applyI18n } from "./i18n.js";
 import { setLabelFn } from "./diarize.js";
 
-const VERSION = "1.7.3";
+const VERSION = "1.7.4";
 const GROQ = "https://api.groq.com";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -57,7 +57,9 @@ function applyLang() {
   setLabelFn((letter) => t("speaker", { x: letter }));
   setLocale(t("locale"), { summary: t("sum_h"), points: t("sum_points"), decisions: t("sum_decisions"), todo: t("sum_todo"), owner: t("sum_owner"), due: t("sum_due"), open: t("x_open"), transcript: t("x_transcript"), sep: t("locale") === "en-US" ? ": " : "：",
     participants: t("sum_people"), work: t("sum_work"), timeline: t("sum_timeline"), risks: t("sum_risks"), names: t("sum_names"), other: t("sum_other"), part: t("sum_part"),
-    cols: Object.fromEntries(["no", "task", "owner", "helpers", "due", "note", "when", "item", "status"].map((k) => [k, t("col_" + k)])),
+    cols: Object.fromEntries(["no", "task", "owner", "helpers", "due", "note", "when", "item", "status", "day", "time", "content"].map((k) => [k, t("col_" + k)])),
+    overall: t("sum_overall"), milestones: t("sum_milestones"), agenda: t("sum_agenda"), namesNote: t("sum_namesnote"), namesJoin: t("sum_namesjoin"), sec: t("sum_sec"), secNums: t("sum_secnums").split(","),
+    meta: { time: t("meta_time"), form: t("meta_form"), host: t("meta_host") },
     notes: { summary: t("nt_summary"), participants: t("nt_people"), decisions: t("nt_decisions"), work: t("nt_work"), risks: t("nt_risks") } });
   applyI18n();
   // 說明／隱私權連結帶上目前語言
